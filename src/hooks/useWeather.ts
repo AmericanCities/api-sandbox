@@ -1,6 +1,6 @@
 import useSWR from 'swr';
-import { getWeather } from '../services/weather/WeatherFetcher';
-import { weatherKey } from '@/services/swrKeys';
+import { getWeather } from '../services/rest/weather/WeatherFetcher';
+import { weatherKey } from '@/services/rest/swrKeys';
 
 export const useWeather = (lat: number | undefined, lon: number) => {
   const key = lat ? weatherKey.search(lat, lon) : null;
