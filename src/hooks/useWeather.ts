@@ -1,5 +1,5 @@
 import useSWR from 'swr';
-import { getWeather } from '../services/rest/weather/WeatherFetcher';
+import { getWeather } from '../services/rest/WeatherFetcher';
 import { weatherKey } from '@/services/rest/swrKeys';
 
 export const useWeather = (lat: number | undefined, lon: number) => {

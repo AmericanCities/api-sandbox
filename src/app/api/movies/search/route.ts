@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   const { data } = await axios.get(
     'https://api.themoviedb.org/3/search/movie',
     {
-      params: { query: title, language: 'en-US', page },
+      params: { include_adult: false, query: title, language: 'en-US', page },
       headers: { Authorization: `Bearer ${token}` },
     }
   );

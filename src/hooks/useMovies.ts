@@ -1,6 +1,6 @@
 import useSWR from 'swr';
 import { movieKey } from '@/services/rest/swrKeys';
-import { getMoviesByName } from '../services/rest/movies/MovieFetcher';
+import { getMoviesByName } from '../services/rest/MovieFetcher';
 
 export const useMovies = (title: string | undefined, page: number) => {
   const key = title ? movieKey.search(title, page) : null;

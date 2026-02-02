@@ -4,6 +4,8 @@ import styles from './page.module.css';
 import MovieTable from '../components/MovieTable/MovieTable';
 import WeatherCard from '../components/WeatherCard/WeatherCard';
 import { MovieQueryProvider } from '@/contexts/MovieQueryContext';
+import { WeatherContextProvider } from '@/contexts/WeatherQueryContext';
+import { CountriesCard } from '@/components/CountriesCard/CountriesCard';
 
 export default function Home() {
   return (
@@ -16,15 +18,24 @@ export default function Home() {
             gap='50px'
           >
             <GridItem colSpan={1}>
-              <MovieCard></MovieCard>
+              <MovieCard />
             </GridItem>
             <GridItem colSpan={3}>
-              <MovieTable></MovieTable>
+              <MovieTable />
             </GridItem>
           </Grid>
         </MovieQueryProvider>
-        <WeatherCard></WeatherCard>
-        <Box background='tomato'>Firebase Goes Here</Box>
+        <WeatherContextProvider>
+          <WeatherCard />
+        </WeatherContextProvider>
+
+        <Box background='tomato'>GraphQL</Box>
+
+        {/* <PreloadQueryCountries query={GetCountriesDocument}>
+        <CountriesCard />
+      </PreloadQueryCountries> */}
+
+        <CountriesCard />
       </main>
     </div>
   );

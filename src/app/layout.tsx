@@ -4,6 +4,7 @@ import './globals.css';
 import { Provider } from './ui-theme/provider';
 import { MovieQueryProvider } from '@/contexts/MovieQueryContext';
 import { WeatherContextProvider } from '@/contexts/WeatherQueryContext';
+import { ApolloWrapper } from './ApolloWrapper';
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -27,7 +28,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <html suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Provider>
-          <WeatherContextProvider>{children}</WeatherContextProvider>
+          <ApolloWrapper>{children}</ApolloWrapper>
         </Provider>
       </body>
     </html>
