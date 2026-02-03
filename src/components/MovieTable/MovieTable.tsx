@@ -40,7 +40,7 @@ const MovieTable = () => {
             {movieData.data.map((movie) => (
               <Table.Row key={movie.id}>
                 <Table.Cell>{movie.title}</Table.Cell>
-                <Table.Cell>{movie.release_date}</Table.Cell>
+                <Table.Cell>{movie.releaseYear}</Table.Cell>
                 <Table.Cell>{movie.overview}</Table.Cell>
               </Table.Row>
             ))}

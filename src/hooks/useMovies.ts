@@ -16,7 +16,7 @@ export const useMovies = (title: string | undefined, page: number) => {
 
   return {
     movieData: {
-      pages: data?.total_pages ?? 0,
+      pages: data?.totalPages ?? 0,
       data: data?.results ?? [],
     },
     error,

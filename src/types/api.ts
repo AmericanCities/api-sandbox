@@ -1,18 +1,4 @@
 // API INTERFACES --------------------
-export interface MovieResponse {
-  page: number;
-  results: [
-    {
-      id: number;
-      overview: string;
-      title: string;
-      release_date: string;
-    }
-  ];
-  total_pages: number;
-  total_results: number;
-}
-
 export interface WeatherResponse {
   coord: {
     lon: number;
