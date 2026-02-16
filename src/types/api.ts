@@ -1,31 +1,3 @@
-// API INTERFACES --------------------
-export interface WeatherResponse {
-  coord: {
-    lon: number;
-    lat: number;
-  };
-  weather: [
-    {
-      id: number;
-      main: string;
-      description: string;
-      icon: string;
-    }
-  ];
-  base: string;
-  main: {
-    temp: string;
-    feels_like: number;
-    temp_min: number;
-    temp_max: number;
-    preassure: number;
-    humidity: number;
-    sea_level: number;
-    grnd_level: number;
-  };
-  visibility: number;
-}
-
 // QUERY CONTEXT INTERFACES --------------------
 export interface MovieQueryContext {
   searchQuery: string;

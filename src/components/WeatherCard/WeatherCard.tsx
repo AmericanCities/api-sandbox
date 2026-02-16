@@ -8,7 +8,9 @@ const WeatherCard = () => {
   const { latitude, longitude } = useWeatherQueryContext();
   const { weatherData, error, isLoading } = useWeather(latitude, longitude);
 
-  if (!latitude || isLoading || error) return;
+  if (error) return <p>Failed to get weather</p>;
+
+  if (!latitude || isLoading) return;
 
   return (
     <Box

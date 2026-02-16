@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 /**
  * TMDB movie item returned from /search/movie
+ * https://developer.themoviedb.org/reference/search-movie
  */
 export const TmdbMovieSearchResultSchema = z.object({
   adult: z.boolean(),
@@ -26,12 +27,6 @@ export const TmdbMovieSearchResponseSchema = z.object({
   total_results: z.number(),
   results: z.array(TmdbMovieSearchResultSchema),
 });
-
-export type TmdbMovieSearchResult = z.infer<typeof TmdbMovieSearchResultSchema>;
-
-export type TmdbMovieSearchResponse = z.infer<
-  typeof TmdbMovieSearchResponseSchema
->;
 
 export const UiMovieSchema = TmdbMovieSearchResultSchema.transform((movie) => ({
   id: movie.id,

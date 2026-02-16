@@ -13,6 +13,6 @@ export const useWeather = (lat: number | undefined, lon: number) => {
     }
   );
 
-  const weatherData = data?.main.temp;
+  const weatherData = data?.temp;
   return { weatherData, error, isLoading };
 };

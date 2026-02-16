@@ -11,7 +11,9 @@ const MovieTable = () => {
 
   const { movieData, error, isLoading } = useMovies(searchQuery, currentPage);
 
-  if (!searchQuery || isLoading || error) return null;
+  if (!searchQuery || isLoading) return null;
+
+  if (error) return <p>Could not load movies</p>;
 
   return (
     <Box
